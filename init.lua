@@ -187,10 +187,12 @@ do
       'css',
       'javascriptreact',
       'typescriptreact',
+      'yaml',
+      'astro',
+      'svelte',
+      'vue',
     },
     callback = function()
-      vim.opt_local.expandtab = true
-      vim.opt_local.tabstop = 2
       vim.opt_local.softtabstop = 2
       vim.opt_local.shiftwidth = 2
     end,
@@ -373,7 +375,8 @@ do
   -- and then call its `setup()` function to start it with default settings.
   vim.pack.add { gh 'NMAC427/guess-indent.nvim' }
   require('guess-indent').setup {
-    auto_cmd = false
+    auto_cmd = true,
+    override_editorconfig = false,
   }
 
   -- Here is a more advanced configuration example that passes options to `gitsigns.nvim`
@@ -791,23 +794,12 @@ do
     -- But for many setups, the LSP (`rust_analyzer`) will work just fine
     -- rust_analyzer = {},
 
-    ruff = {},
     rust_analyzer = {},
-    tsc = {
-      root_dir = function(bufnr, on_dir)
-        if has_tsc_lsp(bufnr) then
-          on_dir(vim.fs.root(bufnr, 'package.json'))
-        end
-      end,
-    },
     ts_ls = {
       root_dir = function(bufnr, on_dir)
-        if not has_tsc_lsp(bufnr) then
-          on_dir(vim.fs.root(bufnr, 'package.json'))
-        end
+        if not has_tsc_lsp(bufnr) then on_dir(vim.fs.root(bufnr, 'package.json')) end
       end,
     },
-    biome = {},
     stylua = {}, -- Used to format Lua code
 
     -- Special Lua Config, as recommended by neovim help docs
@@ -842,7 +834,7 @@ do
       },
     },
   }
-
+  -- External servers installed as separate packages
   local external_servers = {
     basedpyright = {
       settings = {
@@ -853,6 +845,13 @@ do
         },
       },
     },
+    ruff = {},
+    tsc = {
+      root_dir = function(bufnr, on_dir)
+        if has_tsc_lsp(bufnr) then on_dir(vim.fs.root(bufnr, 'package.json')) end
+      end,
+    },
+    biome = {},
   }
 
   vim.pack.add {
@@ -903,7 +902,6 @@ do
     format_on_save = function(bufnr)
       -- You can specify filetypes to autoformat on save here:
       local enabled_filetypes = {
-        swift = true,
         -- lua = true,
         -- python = true,
       }
