@@ -834,6 +834,7 @@ do
       },
     },
   }
+
   -- External servers installed as separate packages
   local external_servers = {
     basedpyright = {
