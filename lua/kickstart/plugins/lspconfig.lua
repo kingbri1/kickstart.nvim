@@ -47,6 +47,9 @@ vim.api.nvim_create_autocmd('LspAttach', {
       vim.keymap.set(mode, keys, func, { buffer = event.buf, desc = 'LSP: ' .. desc })
     end
 
+    -- Show documentation on hover
+    map('K', vim.lsp.buf.hover, 'Hover Documentation')
+
     -- Rename the variable under your cursor.
     --  Most Language Servers support renaming across files, etc.
     map('grn', vim.lsp.buf.rename, '[R]e[n]ame')
@@ -97,6 +100,21 @@ vim.api.nvim_create_autocmd('LspAttach', {
     end
   end,
 })
+
+-- Checks for tsc version to determine LSP used
+-- Use package.json instead of running a shell command
+local function has_tsc_lsp(bufnr)
+  local root = vim.fs.root(bufnr, 'package.json')
+  if not root then return false end
+
+  local package = vim.fs.joinpath(root, 'node_modules/typescript/package.json')
+  if not vim.uv.fs_stat(package) then return false end
+
+  local data = vim.json.decode(table.concat(vim.fn.readfile(package), '\n'))
+  local version = vim.version.parse(data.version)
+
+  return version and version.major >= 7
+end
 
 -- Enable the following language servers
 --  Feel free to add/remove any LSPs that you want here. They will automatically be installed.
