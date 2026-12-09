@@ -27,6 +27,14 @@ require('conform').setup {
     --
     -- You can use 'stop_after_first' to run the first available formatter from the list
     -- javascript = { "prettierd", "prettier", stop_after_first = true },
+    swift = { 'swiftformat' },
+    rust = { 'rustfmt' },
+    python = { 'ruff' },
+    javascript = { 'biome' },
+    javascriptreact = { 'biome' },
+    typescript = { 'biome' },
+    typescriptreact = { 'biome' },
+    lua = { 'stylua' },
   },
 }
 
